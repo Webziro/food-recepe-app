@@ -6,6 +6,7 @@ import { favoritesTable } from "./db/schema.js";
 import { and, eq } from "drizzle-orm";
 import job from "./config/cron.js";
 import { requireAuth } from "./middleware/require-auth.js";
+import telemetryRouter from "./routes/telemetry.js";
 
 const app = express();
 const PORT = ENV.PORT || 5001;
@@ -18,6 +19,8 @@ app.use(cors());
 app.get("/api/health", (req, res) => {
   res.status(200).json({ success: true });
 });
+
+app.use("/api/telemetry", telemetryRouter);
 
 app.post("/api/favorites", requireAuth, async (req, res) => {
   try {

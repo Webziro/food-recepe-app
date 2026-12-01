@@ -6,4 +6,5 @@ export const ENV = {
   NODE_ENV: process.env.NODE_ENV,
   SUPABASE_URL: process.env.SUPABASE_URL,
   SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY,
+  TELEMETRY_API_KEY: process.env.TELEMETRY_API_KEY,
 };
